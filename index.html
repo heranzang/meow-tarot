@@ -727,7 +727,7 @@ details.tp,.summary{border-top:0}
 <div class="proofpop" id="proofPop" role="status" aria-live="polite" hidden><button type="button" class="pp-body" id="ppBody"><img id="ppFace" src="" alt=""><span><b id="ppText"></b><small id="ppSub"></small></span></button><button type="button" class="pp-x" id="ppX" aria-label="알림 닫기">×</button></div>
 
 <script>
-/* oneRead: 고민 상담 리딩 대사용 예전 한 줄 소개(상담 영역 문구 재검토 전까지 유지) */
+/* oneRead: 고민 상담 리딩 대사용 예전 한 줄 소개(상담 영역 문구 재검토 전까지 유지). 소울카드를 보여 주는 자리는 one */
 const tarotData = {
  1:{name:"마법사",one:"가능성이 떠오르면 바로 현실로 옮기는 행동력을 가진 사람",oneRead:"가능성을 현실로 만드는 시작의 사람",tags:["#실행력","#재능부자","#시작의힘"],description:"마법사 카드는 가진 자원을 빠르게 연결해 결과를 만들어 내는 재주를 상징합니다. 아이디어가 떠오르면 그냥 품고 있기보다 직접 시도해 보는 힘이 있습니다.",strength:"언변, 기획력, 실행력, 연결 능력과 새로운 일을 시작해 사람들의 관심을 끌어내는 재능이 강점입니다.",caution:"너무 성급하게 시작하고 빠르게 흥미를 잃을 수 있습니다. 열어 둔 가능성을 결과로 만들려면 마무리하는 습관이 필요합니다.",matches:[21,3,7],tough:[9,12,4],gift:"시작의 용기",needs:"계획을 끝까지 완성할 시간",art:"✧",daily:"새로운 시작이 필요한 일 하나를 골라 아주 작은 행동으로 옮겨보세요.",ask:"오늘 시작할 수 있는 가장 작은 행동은 무엇인가요?"},
  2:{name:"여사제",one:"말하지 않아도 분위기를 먼저 읽는 직관력을 가진 사람",oneRead:"말하지 않아도 흐름을 읽는 직관의 사람",tags:["#직관","#비밀스러움","#깊은감각"],description:"여사제 카드는 겉으로 드러난 정보보다 보이지 않는 분위기와 흐름을 읽어 내는 직관을 상징합니다. 쉽게 드러나지 않지만 속으로는 많은 것을 헤아리는 깊이가 있습니다.",strength:"관찰력, 직감, 신중함, 감정의 미세한 변화를 알아차리는 감각이 강점입니다.",caution:"속으로만 판단하다가 타이밍을 놓칠 수 있습니다. 필요한 순간에는 생각을 말로 꺼내 보면 좋습니다.",matches:[1,5,18],tough:[7,19,22],gift:"깊은 관찰",needs:"생각을 말로 전할 기회",art:"☽",daily:"급하게 결론을 내리지 말고 마음이 가리키는 방향을 조용히 살펴보세요.",ask:"나는 무엇을 이미 알고 있지만 말하지 않고 있나요?"},
@@ -1462,7 +1462,7 @@ $("askSubmit").addEventListener("click",async()=>{
   if(land.preview){friends=friends.filter(f=>f.name!==name);friends.unshift({name,n});store.set(NKEY,friends)}
   else if(land.s){friends=friends.filter(f=>f.name!==land.from);friends.unshift({name:land.from,n:land.s});store.set(NKEY,friends);if(!$("mateName").value)$("mateName").value=name;if(!$("mateBirth").value)$("mateBirth").value=$("askBirth").value;saveMe()}
   const c=tarotData[n],box=$("askLandResult");box.replaceChildren();
-  const head=el("div","askres");const cd=el("div");drawCard(cd,n);const tx=el("div");tx.append(el("span","eyebrow",`${roman[n]} · 나의 소울카드`),el("b","",c.name),el("p","",c.oneRead));head.append(cd,tx);box.append(head);
+  const head=el("div","askres");const cd=el("div");drawCard(cd,n);const tx=el("div");tx.append(el("span","eyebrow",`${roman[n]} · 나의 소울카드`),el("b","",c.name),el("p","",c.one));head.append(cd,tx);box.append(head);
   if(land.s){const d=el("div","askpair");const top=el("div","vault-head");top.append(el("b","",`${name} × ${land.from} · ${pairNickname(n,land.s)}`),el("span","pts",String(pairScore(n,land.s))));d.append(top,el("span","",pairPlusText(n,land.s,name,land.from)));box.append(d)}
   else box.append(el("p","hint",`${land.from}님이 소울카드를 확인하면 둘의 궁합이 열려요.`));
   if(!land.preview)track("mate_answer",{sent,soul_card:n});if(land.preview||sent){box.append(el("p","sentnote",`✓ ${land.from}님의 소울메이트 랭킹에 ${name}님이 들어갔어요. 전달된 건 이름과 소울카드(${c.name})뿐이에요.`))}
