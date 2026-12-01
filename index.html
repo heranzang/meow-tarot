@@ -588,13 +588,25 @@ details.tp,.summary{border-top:0}
       <p class="hint">친구가 링크를 열어 생일을 입력하면 아래 랭킹에 자동으로 들어와요. 친구의 생년월일은 나에게 보이지 않고 소울카드만 와요. 랭킹에서 이름을 누르면 둘의 궁합을 볼 수 있어요.</p>
     </div>
     <div class="panel" id="pairResult" hidden>
-      <div class="pair-title"><h3>다른 색의 한 페이지</h3><small id="pairNames"></small></div>
+      <div class="pair-title"><h3 id="pairTitle">소울메이트 궁합</h3><small id="pairNames"></small></div>
       <div class="pair-cards"><div class="tcard" id="pairA"></div><div class="join" aria-hidden="true">✦</div><div class="tcard" id="pairB"></div></div>
       <dl class="dl">
         <div><dt>자연스럽게 어울리는 점</dt><dd id="pairPlus"></dd></div>
         <div><dt>서로 다른 점</dt><dd id="pairCare"></dd></div>
         <div><dt>조율해 볼 방향</dt><dd id="pairAdvice"></dd></div>
       </dl>
+      <div class="mswitch">
+        <p class="mswitch-h">마스터의 한마디</p>
+        <div class="mpick" role="group" aria-label="궁합을 풀어 줄 마스터">
+          <button type="button" data-pick="noel" aria-pressed="true"><img src="assets/face-noel.webp" alt="">노을</button>
+          <button type="button" data-pick="haku" aria-pressed="false"><img src="assets/face-haku.webp" alt="">하쿠</button>
+          <button type="button" data-pick="rion" aria-pressed="false"><img src="assets/face-rion.webp" alt="">리온</button>
+        </div>
+      </div>
+      <div class="mvoice" id="pairVoiceBox" hidden>
+        <img id="pairSprite" src="assets/noel-offer.webp" alt="">
+        <div class="bubble" id="pairBubble"><span class="who" id="pairWho"></span><p id="pairVoice"></p></div>
+      </div>
       <div class="score"><div><b id="pairNick"></b><small>상징 조화 점수 · 놀이용 지표</small></div><div class="pts" id="pairScore"></div></div>
     </div>
   <!-- NETWORK -->
@@ -798,6 +810,20 @@ function pairLabel(a,b){
   if(teamRoles[a.number][1]===teamRoles[b.number][1])return "공통의 강점";
   return "상호 보완";
 }
+/* soulmate relation types (10): 결과 제목·별명 — 스토리문구 '3 소울메이트' */
+const PAIR_TYPES={
+  "닮은 결":["같은 카드를 지닌 두 사람","서로를 비추는 두 거울"],
+  "서로 북돋는 결":["서로를 먼저 알아보는 사이","딱 맞물리는 두 열쇠"],
+  "이어지는 결":["한쪽에서 먼저 이어진 사이","마음을 잇는 다리"],
+  "공통의 강점":["같은 강점을 나눈 사이","같은 리듬의 동행"],
+  "action|bridge":["함께 발맞춰 나아가는 사이","바람과 온기"],
+  "action|insight":["속도와 깊이가 만난 사이","불꽃과 등불"],
+  "action|structure":["시작과 완성이 만난 사이","엔진과 설계도"],
+  "bridge|insight":["생각과 마음이 만난 사이","고요한 호수와 봄볕"],
+  "bridge|structure":["배려와 기준이 만난 사이","포근한 둥지와 단단한 기둥"],
+  "insight|structure":["질문과 체계가 만난 사이","나침반과 지도"]
+};
+function pairType(a,b){const l=pairLabel({number:a},{number:b});return l==="상호 보완"?[teamRoles[a][1],teamRoles[b][1]].sort().join("|"):l}
 function rolePairStory(a,b){
   const ac=teamRoles[a.number][1],bc=teamRoles[b.number][1];
   if(ac===bc)return `두 사람 모두 ‘${teamRoleCategories[ac].label}’의 성향을 비추어 같은 장점을 크게 만들 수 있어요. 대신 빠지기 쉬운 다른 관점이 있는지 확인해 보세요.`;
@@ -908,6 +934,7 @@ function selectMaster(k){
   $("switchFace").src=A("face-"+k);$("switchName").textContent=M().ko;
   if(state.soul)renderSoul();
   if(state.daily)renderDaily();
+  if(state.pair)renderPairVoice();
 }
 document.querySelectorAll(".mtile").forEach(b=>b.addEventListener("click",()=>{selectMaster(b.dataset.master)}));
 document.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{selectMaster(b.dataset.pick)}));
@@ -989,23 +1016,51 @@ $("copySoul").addEventListener("click",()=>{if(!state.soul)return;const c=tarotD
 function pairHash(a,b){const lo=Math.min(a,b),hi=Math.max(a,b);return(((lo*2654435761)^(hi*40503))>>>0)%13-6}
 const labelBase={"닮은 결":80,"서로 북돋는 결":90,"이어지는 결":81,"공통의 강점":71,"상호 보완":67};
 function pairScore(a,b){const l=pairLabel({number:a},{number:b});return Math.max(58,Math.min(97,labelBase[l]+pairHash(a,b)))}
-function pairNickname(a,b){return({"닮은 결":"서로를 비추는 두 거울","서로 북돋는 결":"딱 맞물리는 두 열쇠","이어지는 결":"마음을 잇는 다리","공통의 강점":"같은 리듬의 동행","상호 보완":"서로 다른 빛의 조합"})[pairLabel({number:a},{number:b})]}
+function pairNickname(a,b){return PAIR_TYPES[pairType(a,b)][1]}
+function pairTitle(a,b){return PAIR_TYPES[pairType(a,b)][0]}
 function teamScore(people){let s=[];for(let i=0;i<people.length;i++)for(let k=i+1;k<people.length;k++)s.push(pairScore(people[i].number,people[k].number));const avg=s.reduce((x,y)=>x+y,0)/s.length;const roles=new Set(people.map(p=>teamRoles[p.number][1])).size;return Math.max(55,Math.min(96,Math.round(avg*.86+roles*3.2)))}
 function teamNickname(people){const r=new Set(people.map(p=>teamRoles[p.number][1])).size;return["","한 방향의 집중력","두 리듬이 만난 사이","세 갈래의 조화","네 가지 빛의 조합"][r]}
 
 /* ---------- pair ---------- */
+/* soulmate lines per pair (a≤b): [어울리는 점, 서로 다른 점, 조율해 볼 방향, 노을, 하쿠, 리온] — 스토리문구 '3 소울메이트' */
+let MATE=null,mateLoad=null;
+function loadMate(){if(MATE)return Promise.resolve(MATE);if(!mateLoad)mateLoad=fetch("data/soulmate.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>MATE=d).catch(e=>{mateLoad=null;throw e});return mateLoad}
+const mateRow=(a,b)=>MATE&&MATE[`${Math.min(a,b)},${Math.max(a,b)}`];
+const realName=n=>{n=String(n||"").trim();return n&&n!=="나"?n:""};
+/* opening is built here; data holds the body only (하쿠: "와, {OPEN} 본문") */
+function mateVoice(mk,a,b,me,mate){
+  const r=mateRow(a,b);if(!r)return"";
+  const ca=tarotData[a].name,cb=tarotData[b].name;me=realName(me);mate=realName(mate);
+  if(mk==="haku"){
+    const open=`${ca} 소울카드를 가진 ${me?j(me,"아","야"):"상담자님"}! 그리고 소울메이트는 ${mate?`${cb} 소울카드의 ${j(mate,"이구나","구나")}`:`${cb} 소울카드를 가졌구나`}!`;
+    return r[4].replace("{OPEN}",open);
+  }
+  const meN=me?me+"님":"상담자님";
+  const open=`${ca} 소울카드를 지닌 ${meN}, 그리고 ${mate?`${meN}의 소울메이트인 ${cb} 소울카드의 ${mate}님`:`${cb} 소울카드를 지닌 ${meN}의 소울메이트`}`+(mk==="rion"?"...":".");
+  return open+" "+r[mk==="noel"?3:5];
+}
+function renderPairVoice(){
+  const p=state.pair;if(!p)return;const v=mateVoice(master,p.a,p.b,p.an,p.bn);
+  $("pairVoiceBox").hidden=!v;if(!v)return;
+  setVoice($("pairSprite"),$("pairBubble"),master,"offer");$("pairWho").textContent=M().ko;$("pairVoice").textContent=v;
+}
 function pairPlusText(a,b,an,bn){const x=tarotData[a],y=tarotData[b],am=x.matches.includes(b),bm=y.matches.includes(a);return a===b?`두 사람 모두 ${x.name}의 상징을 지녀 비슷한 가치를 쉽게 알아볼 수 있는 조합이에요.`:am&&bm?`서로를 짝꿍 카드로 가리키는 조합이에요. ${x.name}의 ‘${x.gift}’${batchim(x.gift)?"과":"와"} ${y.name}의 ‘${y.gift}’${batchim(y.gift)?"이":"가"} 자연스럽게 이어져요.`:am||bm?`한쪽 카드가 다른 쪽을 특히 잘 어울리는 상징으로 보는 조합이에요. ${an}님의 ${qj(x.gift,"과","와")} ${bn}님의 ${qj(y.gift,"이","가")} 서로 다른 장점을 보여줘요.`:`서로 다른 색이 매력인 조합이에요. ${an}님의 ${qj(x.gift,"과","와")} ${bn}님의 ‘${y.gift}’에서 새로운 관점을 배울 수 있어요.`}
 function runPair(p1,p2){
   const a=p1.number,b=p2.number,an=p1.name,bn=p2.name,x=tarotData[a],y=tarotData[b];
-  state.pair={a,b,an,bn};
+  const P=state.pair={a,b,an,bn};
   drawCard($("pairA"),a);drawCard($("pairB"),b);
   $("pairNames").textContent=`2명의 소울메이트 · ${an} · ${bn}`;
-  const am=x.matches.includes(b),bm=y.matches.includes(a);
-  $("pairPlus").textContent=pairPlusText(a,b,an,bn);
-  $("pairCare").textContent=`${an}님의 ${x.name}에게는 ‘${x.needs}’, ${bn}님의 ${y.name}에게는 ${qj(y.needs,"이","가")} 중요할 수 있어요. 같은 일을 다르게 받아들일 때 누가 옳은지보다 무엇이 필요한지 물어보세요.`;
-  $("pairAdvice").textContent=a===b?"닮은 점이 많을수록 차이를 놓치기 쉬워요. 각자의 바람을 따로 적어 보고 하나씩 비교해 보세요.":`같은 상황을 한 번은 ${x.name}의 관점으로, 한 번은 ${y.name}의 관점으로 이야기해 보세요. 그 대화가 점수보다 중요해요.`;
+  $("pairTitle").textContent=pairTitle(a,b);
   $("pairNick").textContent=pairNickname(a,b);
   $("pairScore").innerHTML=`${pairScore(a,b)}<span>점</span>`;
+  const fill=r=>{$("pairPlus").textContent=r[0];$("pairCare").textContent=r[1];$("pairAdvice").textContent=r[2];renderPairVoice()};
+  /* fallback when data/soulmate.json can't load: the old generated sentences */
+  const old=()=>fill([pairPlusText(a,b,an,bn),
+    `${an}님의 ${x.name}에게는 ‘${x.needs}’, ${bn}님의 ${y.name}에게는 ${qj(y.needs,"이","가")} 중요할 수 있어요. 같은 일을 다르게 받아들일 때 누가 옳은지보다 무엇이 필요한지 물어보세요.`,
+    a===b?"닮은 점이 많을수록 차이를 놓치기 쉬워요. 각자의 바람을 따로 이야기해 보고 하나씩 비교해 보세요.":`같은 상황을 한 번은 ${x.name}의 관점으로, 한 번은 ${y.name}의 관점으로 이야기해 보세요. 그 대화가 점수보다 중요해요.`]);
+  if(mateRow(a,b))fill(mateRow(a,b));
+  else{["pairPlus","pairCare","pairAdvice"].forEach(id=>$(id).textContent="…");$("pairVoiceBox").hidden=true;
+    loadMate().then(()=>{if(state.pair===P)mateRow(a,b)?fill(mateRow(a,b)):old()}).catch(()=>{if(state.pair===P)old()})}
   $("pairResult").hidden=false;$("pairResult").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
@@ -1463,7 +1518,7 @@ $("askSubmit").addEventListener("click",async()=>{
   else if(land.s){friends=friends.filter(f=>f.name!==land.from);friends.unshift({name:land.from,n:land.s});store.set(NKEY,friends);if(!$("mateName").value)$("mateName").value=name;if(!$("mateBirth").value)$("mateBirth").value=$("askBirth").value;saveMe()}
   const c=tarotData[n],box=$("askLandResult");box.replaceChildren();
   const head=el("div","askres");const cd=el("div");drawCard(cd,n);const tx=el("div");tx.append(el("span","eyebrow",`${roman[n]} · 나의 소울카드`),el("b","",c.name),el("p","",c.one));head.append(cd,tx);box.append(head);
-  if(land.s){const d=el("div","askpair");const top=el("div","vault-head");top.append(el("b","",`${name} × ${land.from} · ${pairNickname(n,land.s)}`),el("span","pts",String(pairScore(n,land.s))));d.append(top,el("span","",pairPlusText(n,land.s,name,land.from)));box.append(d)}
+  if(land.s){const d=el("div","askpair");const top=el("div","vault-head");top.append(el("b","",`${name} × ${land.from} · ${pairNickname(n,land.s)}`),el("span","pts",String(pairScore(n,land.s))));const t=el("span","",mateRow(n,land.s)?.[0]||pairPlusText(n,land.s,name,land.from));d.append(top,t);box.append(d);if(!MATE)loadMate().then(()=>{const r=mateRow(n,land.s);if(r)t.textContent=r[0]}).catch(()=>{})}
   else box.append(el("p","hint",`${land.from}님이 소울카드를 확인하면 둘의 궁합이 열려요.`));
   if(!land.preview)track("mate_answer",{sent,soul_card:n});if(land.preview||sent){box.append(el("p","sentnote",`✓ ${land.from}님의 소울메이트 랭킹에 ${name}님이 들어갔어요. 전달된 건 이름과 소울카드(${c.name})뿐이에요.`))}
   else{
