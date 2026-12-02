@@ -491,8 +491,8 @@ details.tp,.summary{border-top:0}
   </header>
 
   <nav class="tabs" aria-label="메뉴">
-    <button class="tab" type="button" data-view="soul" aria-current="page">소울 카드</button>
-    <button class="tab" type="button" data-view="compat">소울 메이트</button>
+    <button class="tab" type="button" data-view="soul" aria-current="page">소울카드</button>
+    <button class="tab" type="button" data-view="compat">소울메이트</button>
     <button class="tab" type="button" data-view="daily">오늘의 운세</button>
     <button class="tab" type="button" data-view="deep">고민 상담</button>
   </nav>
@@ -526,7 +526,7 @@ details.tp,.summary{border-top:0}
       </div>
       <div class="mswitch">
         <p class="mswitch-h">마스터별 해석</p>
-        <p class="hint" style="margin:0">같은 소울카드를 세 마스터가 각자의 스타일로 풀어드려요.</p>
+        <p class="hint" style="margin:0">같은 소울카드를 세 마스터가 각자의 스타일로 풀어 드려요.</p>
         <div class="mpick" role="group" aria-label="소울카드를 해석할 마스터">
           <button type="button" data-pick="noel" aria-pressed="true"><img src="assets/face-noel.webp" alt="">노을</button>
           <button type="button" data-pick="haku" aria-pressed="false"><img src="assets/face-haku.webp" alt="">하쿠</button>
@@ -547,7 +547,7 @@ details.tp,.summary{border-top:0}
       <div class="btn-row">
         <button class="btn btn-ghost" type="button" id="copySoul">결과 복사</button>
         <button class="btn btn-quiet" type="button" id="soulAgain">다른 생년월일로 보기</button>
-        <button class="btn btn-quiet" type="button" data-go="compat">소울 메이트 보러 가기</button>
+        <button class="btn btn-quiet" type="button" data-go="compat">소울메이트 보러 가기</button>
       </div>
     </div>
   </section>
@@ -564,28 +564,28 @@ details.tp,.summary{border-top:0}
       <h3 id="askLandH" style="font-size:20px;margin:0"></h3>
       <p class="lead" id="askLandLead" style="margin:0"></p>
       <div id="askLandForm" style="display:grid;gap:10px">
-        <div class="field"><label for="askName">내 이름</label><input class="input" id="askName" maxlength="8" placeholder="이름" autocomplete="nickname"></div>
+        <div class="field"><label for="askName">닉네임</label><input class="input" id="askName" maxlength="8" placeholder="닉네임" autocomplete="nickname"></div>
         <div class="field"><label for="askBirth">내 생년월일</label><input class="input date" id="askBirth" inputmode="numeric" maxlength="10" placeholder="YYYY.MM.DD"></div>
         <p class="err" id="askErr"></p>
-        <button class="btn btn-gold" type="button" id="askSubmit">생일 보내고 결과 보기</button>
-        <p class="hint">생년월일은 상대에게 보이지 않아요. 소울카드만 전달돼요.</p>
+        <button class="btn btn-gold" type="button" id="askSubmit">생일 입력하고 궁합 결과 보기</button>
+        <p class="hint">입력한 생년월일은 상대방에게 공개되지 않아요. 소울카드 결과만 전달돼요.</p>
       </div>
       <div id="askLandResult" hidden style="display:grid;gap:12px"></div>
       <button class="btn btn-quiet" type="button" id="askClose">미리보기 닫기</button>
     </section>
     <div class="panel" id="mateMe">
       <div class="member me">
-        <div class="field"><label for="mateName">내 닉네임</label><input class="input" id="mateName" maxlength="8" placeholder="닉네임" autocomplete="nickname"></div>
+        <div class="field"><label for="mateName">닉네임</label><input class="input" id="mateName" maxlength="8" placeholder="닉네임" autocomplete="nickname"></div>
         <div class="field"><label for="mateBirth">내 생년월일</label><input class="input date" id="mateBirth" inputmode="numeric" maxlength="10" placeholder="YYYY.MM.DD"></div>
       </div>
       <div style="display:grid;gap:8px">
         <b style="font-size:15px">친구에게 보낼 메시지</b>
         <p class="askmsg" id="askMsg"></p>
       </div>
-      <p class="hint" style="margin:0">내 정보를 입력해야 친구에게 보낼 수 있어요. 친구가 생일을 넣는 순간 둘의 궁합이 계산돼요.</p>
+      <p class="hint" style="margin:0">나의 정보를 입력해야 친구에게 보낼 수 있어요. 친구가 생일을 넣는 순간 둘의 궁합이 계산돼요.</p>
       <p class="err" id="mateErr"></p>
       <div class="btn-row"><button class="btn btn-gold" type="button" id="askShare">친구에게 생일 물어보기</button><button class="btn btn-ghost" type="button" id="askPreview">친구 화면 미리보기</button></div>
-      <p class="hint">친구가 링크를 열어 생일을 입력하면 아래 랭킹에 자동으로 들어와요. 친구의 생년월일은 나에게 보이지 않고 소울카드만 와요. 랭킹에서 이름을 누르면 둘의 궁합을 볼 수 있어요.</p>
+      <p class="hint">친구가 링크를 열어 생일을 입력하면 아래 랭킹에 자동으로 들어와요. 친구의 생년월일은 나에게 보이지 않고 소울카드만 와요. 랭킹에서 닉네임을 누르면 둘의 궁합을 볼 수 있어요.</p>
     </div>
     <div class="panel" id="pairResult" hidden>
       <div class="pair-title"><h3 id="pairTitle">소울메이트 궁합</h3><small id="pairNames"></small></div>
@@ -614,7 +614,7 @@ details.tp,.summary{border-top:0}
     <div>
       <p class="eyebrow">Your soul network</p>
       <h2 id="netH">소울 네트워크</h2>
-      <p class="lead">생일을 보내 준 친구들이 내 소울카드를 중심으로 이어져요. 궁합 점수가 높은 상위 21명까지 보여요.</p>
+      <p class="lead">생일을 보내 준 친구들이 나의 소울카드를 중심으로 이어져요. 궁합 점수가 높은 상위 21명까지 보여요.</p>
     </div>
     <div class="panel">
       <svg class="netmap" id="netMap" viewBox="0 0 360 360" role="img" aria-label="나와 친구들의 소울 네트워크"></svg>
@@ -622,7 +622,7 @@ details.tp,.summary{border-top:0}
     </div>
   </div>
     <div class="panel">
-      <div class="vault-head"><h3 id="vaultTitle">소울메이트 랭킹</h3><span class="hint" id="rankNote">상위 21명까지 보여요</span></div>
+      <div class="vault-head"><h3 id="vaultTitle">소울메이트 랭킹</h3><span class="hint" id="rankNote">상위 21명까지 확인할 수 있어요.</span></div>
       <ol class="vault-list" id="vaultList"></ol>
     </div>
     <div class="promo" id="promo">
@@ -634,7 +634,7 @@ details.tp,.summary{border-top:0}
       <button class="btn btn-gold" type="button" id="promoShare">친구에게 생일 물어보기</button>
       <details class="promo-rules"><summary>이벤트 기준</summary><ul>
         <li>친구가 내 링크를 열고 <b>생일까지 입력해야</b> 1명으로 세요. 보내기만 한 건 세지 않아요.</li>
-        <li><b>한 기기는 1명</b>이에요. 같은 기기에서 이름이나 생일을 바꿔 여러 번 입력해도 1명이에요.</li>
+        <li><b>한 기기는 1명</b>이에요. 같은 기기에서 닉네임이나 생일을 바꿔 여러 번 입력해도 1명이에요.</li>
         <li>한 번 세어진 친구는 <b>다음 회차에 다시 세지 않아요.</b></li>
         <li>5명이 모이면 무료 쿠폰 1장. <b>쿠폰을 쓴 뒤부터</b> 다음 회차를 세요. 쿠폰을 쓰기 전에 들어온 친구는 세지 않아요.</li>
         <li>무료 상담은 <b>하루 1번</b>까지예요.</li>
@@ -648,7 +648,7 @@ details.tp,.summary{border-top:0}
     <div>
       <p class="eyebrow">Daily Tarot</p>
       <h2 id="dailyH">오늘의 운세</h2>
-      <p class="lead">생년월일과 오늘 날짜로 뽑은 카드 한 장으로 오늘 하루의 흐름을 봐요. 오늘 안에는 몇 번을 봐도 같은 카드가 나와요.</p>
+      <p class="lead">생년월일과 오늘 날짜로 뽑은 오늘의 카드로 하루의 흐름을 살펴보세요. 자정이 지나기 전까지는 몇 번을 확인해도 같은 카드가 보여요.</p>
     </div>
     <div class="panel">
       <div class="field"><label for="dailyBirth">생년월일</label><input class="input date" id="dailyBirth" inputmode="numeric" maxlength="10" placeholder="YYYY.MM.DD"></div>
@@ -668,12 +668,12 @@ details.tp,.summary{border-top:0}
     <div>
       <p class="eyebrow">Tarot Counsel</p>
       <h2 id="deepH">고민 상담</h2>
-      <p class="lead">고민을 적고 결제하면, 선택한 마스터가 네 장의 카드를 하나의 이야기로 읽어드려요.</p>
+      <p class="lead">고민을 작성하고 결제하면, 선택한 마스터가 뽑힌 카드들을 하나의 이야기로 풀어 드려요.</p>
     </div>
     <div class="direction">
-      <h3 id="masterH" style="font-size:19px">오늘은 어떤 마스터가 카드를 리딩해드릴까요?</h3>
-      <p class="lead">카드는 내담자님께서 직접 뽑으시는 것이기 때문에 마스터를 바꾼다고 카드가 바뀌는 것은 아닙니다. 하지만 어떤 마스터에 따라서 카드의 의미를 전하는 온도감과 스타일은 다르답니다.</p>
-      <span class="tap">카드를 눌러 마스터를 선택하세요.</span>
+      <h3 id="masterH" style="font-size:19px">오늘은 어떤 마스터가 카드를 리딩해 드릴까요?</h3>
+      <p class="lead">카드는 직접 뽑으시는 것이기 때문에 마스터를 변경해도 뽑힌 카드는 달라지지 않아요. 다만 어떤 마스터를 선택하느냐에 따라 카드의 의미를 전하는 온도감과 스타일은 달라진답니다.</p>
+      <span class="tap">카드를 눌러 마스터를 선택해 주세요.</span>
     </div>
     <div class="masters" id="masterTiles" role="group" aria-label="타로 마스터 선택">
       <button class="mtile" type="button" data-master="noel" aria-pressed="true"><span class="art"><img src="assets/key-noel.webp" alt="노을의 키 아트" loading="eager"></span></button>
@@ -686,19 +686,19 @@ details.tp,.summary{border-top:0}
       <div class="topics" role="group" aria-label="고민 주제 (선택 사항)" id="topics">
         <button type="button" aria-pressed="false">관계</button><button type="button" aria-pressed="false">미래</button><button type="button" aria-pressed="false">선택</button>
       </div></div>
-      <div class="field"><label for="deepQuestion">지금 가장 궁금한 고민</label><textarea class="input" id="deepQuestion" maxlength="300" placeholder="고민은 자유롭게, 가능한 한 구체적으로 적어 주세요. 예를 들어 누구와, 어떤 상황인지 적어 주면 더 정확하게 볼 수 있어요."></textarea><span class="hint" id="qCount"></span><span class="hint">건강·질병에 관한 고민은 타로로 보지 않아요. 몸과 건강에 관한 고민은 의료진과 상담해 주세요.</span><span class="hint">타로는 너무 먼 미래를 보기 어려워요. 가까운 시기의 일을 물어봐 주세요.</span><span class="hint">상담 결과는 참고로만 봐 주세요. 누구에게나 스스로의 선택과 의지로 미래를 바꿀 수 있는 힘이 있어요.</span></div>
+      <div class="field"><label for="deepQuestion">지금 가장 풀고 싶은 고민</label><textarea class="input" id="deepQuestion" maxlength="300" placeholder="고민은 자유롭게, 가능한 한 구체적으로 작성해 주세요. 누구와 어떤 상황에 놓여 있는지 알려 주시면 더 깊이 있게 풀어 드릴 수 있어요."></textarea><span class="hint" id="qCount"></span><span class="hint">건강 및 질병에 관한 고민은 타로 상담을 진행하지 않습니다. 신체적 건강과 관련된 문제는 반드시 전문 의료진과 상담해 주세요.</span><span class="hint">타로는 지나치게 먼 미래를 점치기 어렵습니다. 가까운 시기의 흐름과 고민을 질문해 주세요.</span><span class="hint">상담 결과는 참고로만 활용해 주세요. 누구에게나 스스로의 선택과 의지로 미래를 바꿀 수 있는 힘이 있어요.</span></div>
       <div class="field" id="spreadBox"><span class="spread-lbl" hidden>상담 방식 <small id="spreadAuto"></small></span>
         <div class="topics" id="spreadPick" role="group" aria-label="상담 방식" hidden><button type="button" data-sp="basic" aria-pressed="true">기본 · 4장</button><button type="button" data-sp="choice" aria-pressed="false">양자택일 · 6장</button><button type="button" data-sp="months" aria-pressed="false">시기 6개월 · 6장</button><button type="button" data-sp="days" aria-pressed="false">가까운 시기 7일 · 7장</button></div>
         <span class="hint" id="spreadHint" hidden></span>
-        <div class="opt-ab" id="optAB" hidden><span class="spread-lbl" style="grid-column:1/-1">어떤 두 가지 중에서 고민하나요?</span><input class="input" id="optA" maxlength="12" placeholder="첫 번째 선택" aria-label="첫 번째 선택지"><span>vs</span><input class="input" id="optB" maxlength="12" placeholder="두 번째 선택" aria-label="두 번째 선택지"></div>
+        <div class="opt-ab" id="optAB" hidden><span class="spread-lbl" style="grid-column:1/-1">두 가지 선택지 중 어떤 것으로 고민하고 계신가요?</span><input class="input" id="optA" maxlength="12" placeholder="첫 번째 선택" aria-label="첫 번째 선택지"><span>vs</span><input class="input" id="optB" maxlength="12" placeholder="두 번째 선택" aria-label="두 번째 선택지"></div>
       </div>
-      <label class="pubswitch"><input type="checkbox" id="pubCheck" checked><span class="sw" aria-hidden="true"></span><span class="pubtxt"><b id="pubTitle">상담 게시판에 공개</b><small id="pubSub">상담이 끝나면 닉네임 없이 익명으로 게시판에 올라가요. 공개를 원하지 않으면 스위치를 꺼 주세요.</small></span></label>
+      <label class="pubswitch"><input type="checkbox" id="pubCheck" checked><span class="sw" aria-hidden="true"></span><span class="pubtxt"><b id="pubTitle">상담 게시판에 공개</b><small id="pubSub">상담이 완료되면 닉네임 없이 익명으로 게시판에 공개돼요. 공개를 원하지 않으시면 스위치를 꺼 주세요.</small></span></label>
       <div class="price">
         <div><span class="amt" id="priceNow">990원</span><small id="priceLabel">고민 상담 1회</small></div>
         <button class="btn btn-gold" type="button" id="payButton">테스트 결제</button>
       </div>
-      <p class="hint">같은 질문 안에서 <b style="color:var(--gold-light)">다른 마스터로 다시 보기</b>는 무료(최대 2번), <b style="color:var(--gold-light)">이어서 묻기</b>는 500원이에요. 완전히 새로운 질문도 990원으로 시작해요.</p>
-      <p class="test-note">프로토타입이라 실제 결제는 일어나지 않아요. 버튼을 누르면 결제가 끝난 것으로 처리돼요.</p>
+      <p class="hint">동일한 질문에 한해 <b style="color:var(--gold-light)">다른 마스터로 다시 보기</b>는 최대 2회까지 무료이며, <b style="color:var(--gold-light)">이어서 묻기</b>는 500원에 이용하실 수 있습니다. 새로운 질문의 기본 상담료는 990원입니다.</p>
+      <p class="test-note">현재 프로토타입 버전으로 실제 결제는 발생하지 않습니다. 결제 버튼을 누르시면 결제가 완료된 것으로 처리됩니다.</p>
       <p class="err" id="deepError"></p>
     </div>
     <div id="safetyBox" hidden></div>
@@ -722,11 +722,11 @@ details.tp,.summary{border-top:0}
     <section class="board-wrap" id="boardWrap" aria-labelledby="boardH">
       <span class="eyebrow">Reading Board</span>
       <h3 id="boardH" style="font-size:19px;margin:0">상담 게시판</h3>
-      <p class="lead">다른 내담자들의 고민과 마스터의 리딩을 볼 수 있어요. 공개를 선택한 상담만 익명으로 올라와요.</p>
+      <p class="lead">다른 내담자분들의 고민과 마스터의 리딩 결과를 둘러볼 수 있어요. 익명 공개를 허락해 주신 상담만 볼 수 있어요.</p>
       <div class="topics" id="boardTabs" role="group" aria-label="게시판 보기"><button type="button" data-bt="all" aria-pressed="true">모두의 상담</button><button type="button" data-bt="mine" aria-pressed="false">내 상담</button></div>
       <div class="topics bfilter" id="boardFilter" role="group" aria-label="마스터별 보기"><button type="button" data-bf="" aria-pressed="true">전체</button><button type="button" data-bf="noel" aria-pressed="false">노을</button><button type="button" data-bf="haku" aria-pressed="false">하쿠</button><button type="button" data-bf="rion" aria-pressed="false">리온</button></div>
       <div class="posts" id="posts"></div>
-      <p class="test-note">프로토타입이라 게시판에 예시 상담이 함께 보여요.</p>
+      <p class="test-note">테스트용 프로토타입 단계이므로 게시판에 예시 상담이 포함되어 있어요.</p>
     </section>
   </section>
 
@@ -1010,7 +1010,7 @@ function renderSoul(){
 $("calcButton").addEventListener("click",()=>calcSoul());
 $("soulAgain").addEventListener("click",()=>{$("soulResult").hidden=true;state.soul=null;$("birthDate").value="";resetRing();$("soulForm").scrollIntoView({behavior:"smooth",block:"start"});$("birthDate").focus()});
 $("birthDate").addEventListener("keydown",e=>{if(e.key==="Enter")calcSoul()});
-$("copySoul").addEventListener("click",()=>{if(!state.soul)return;const c=tarotData[state.soul];copyText(`Meow Tarot 소울 카드\n${roman[state.soul]} ${c.name} · ${c.one}\n${c.tags.join(" ")}\n\n${M().ko}: ${$("soulVoice").textContent}`)});
+$("copySoul").addEventListener("click",()=>{if(!state.soul)return;const c=tarotData[state.soul];copyText(`Meow Tarot 소울카드\n${roman[state.soul]} ${c.name} · ${c.one}\n${c.tags.join(" ")}\n\n${M().ko}: ${$("soulVoice").textContent}`)});
 
 /* ---------- compatibility scoring (wider, deterministic) ---------- */
 function pairHash(a,b){const lo=Math.min(a,b),hi=Math.max(a,b);return(((lo*2654435761)^(hi*40503))>>>0)%13-6}
@@ -1044,7 +1044,7 @@ function renderPairVoice(){
   $("pairVoiceBox").hidden=!v;if(!v)return;
   setVoice($("pairSprite"),$("pairBubble"),master,"offer");$("pairWho").textContent=M().ko;$("pairVoice").textContent=v;
 }
-function pairPlusText(a,b,an,bn){const x=tarotData[a],y=tarotData[b],am=x.matches.includes(b),bm=y.matches.includes(a);return a===b?`두 사람 모두 ${x.name}의 상징을 지녀 비슷한 가치를 쉽게 알아볼 수 있는 조합이에요.`:am&&bm?`서로를 짝꿍 카드로 가리키는 조합이에요. ${x.name}의 ‘${x.gift}’${batchim(x.gift)?"과":"와"} ${y.name}의 ‘${y.gift}’${batchim(y.gift)?"이":"가"} 자연스럽게 이어져요.`:am||bm?`한쪽 카드가 다른 쪽을 특히 잘 어울리는 상징으로 보는 조합이에요. ${an}님의 ${qj(x.gift,"과","와")} ${bn}님의 ${qj(y.gift,"이","가")} 서로 다른 장점을 보여줘요.`:`서로 다른 색이 매력인 조합이에요. ${an}님의 ${qj(x.gift,"과","와")} ${bn}님의 ‘${y.gift}’에서 새로운 관점을 배울 수 있어요.`}
+function pairPlusText(a,b,an,bn){const x=tarotData[a],y=tarotData[b],am=x.matches.includes(b),bm=y.matches.includes(a);return a===b?`두 사람 모두 ${x.name}의 상징을 지녀 비슷한 가치를 쉽게 알아볼 수 있는 조합이에요.`:am&&bm?`서로를 짝꿍 카드로 가리키는 조합이에요. ${x.name}의 ‘${x.gift}’${batchim(x.gift)?"과":"와"} ${y.name}의 ‘${y.gift}’${batchim(y.gift)?"이":"가"} 자연스럽게 이어져요.`:am||bm?`서로 다른 매력을 가졌지만 유독 찰떡처럼 잘 어울리는 조합이에요. ${an}님의 ${qj(x.gift,"과","와")} ${bn}님의 ${qj(y.gift,"이","가")} 각자의 장점을 빛내 주네요.`:`각기 다른 개성이 매력으로 빛나는 조합이에요. ${an}님의 ${qj(x.gift,"과","와")} ${bn}님의 ${qj(y.gift,"을","를")} 통해 평소와는 다른 새로운 시각을 발견할 수 있어요.`}
 function runPair(p1,p2){
   const a=p1.number,b=p2.number,an=p1.name,bn=p2.name,x=tarotData[a],y=tarotData[b];
   const P=state.pair={a,b,an,bn};
@@ -1056,8 +1056,8 @@ function runPair(p1,p2){
   const fill=r=>{$("pairPlus").textContent=r[0];$("pairCare").textContent=r[1];$("pairAdvice").textContent=r[2];renderPairVoice()};
   /* fallback when data/soulmate.json can't load: the old generated sentences */
   const old=()=>fill([pairPlusText(a,b,an,bn),
-    `${an}님의 ${x.name}에게는 ‘${x.needs}’, ${bn}님의 ${y.name}에게는 ${qj(y.needs,"이","가")} 중요할 수 있어요. 같은 일을 다르게 받아들일 때 누가 옳은지보다 무엇이 필요한지 물어보세요.`,
-    a===b?"닮은 점이 많을수록 차이를 놓치기 쉬워요. 각자의 바람을 따로 이야기해 보고 하나씩 비교해 보세요.":`같은 상황을 한 번은 ${x.name}의 관점으로, 한 번은 ${y.name}의 관점으로 이야기해 보세요. 그 대화가 점수보다 중요해요.`]);
+    `${an}님의 ${x.name}에게는 ‘${x.needs}’, ${bn}님의 ${y.name}에게는 ${qj(y.needs,"이","가")} 중요할 수 있어요. 같은 상황을 다르게 받아들일 땐, 누가 옳은지보다 서로에게 무엇이 필요한지 먼저 물어보세요.`,
+    a===b?"닮은 점이 많을수록 차이를 놓치기 쉬워요. 각자 원하는 바를 솔직하게 이야기해 보고 다른 점도 함께 살펴보세요.":`같은 상황을 한 번은 ${x.name}의 관점으로, 또 한 번은 ${y.name}의 관점으로 이야기해 보세요. 궁합 점수보다 이렇게 함께 나누는 대화가 더 중요해요.`]);
   if(mateRow(a,b))fill(mateRow(a,b));
   else{["pairPlus","pairCare","pairAdvice"].forEach(id=>$(id).textContent="…");$("pairVoiceBox").hidden=true;
     loadMate().then(()=>{if(state.pair===P)mateRow(a,b)?fill(mateRow(a,b)):old()}).catch(()=>{if(state.pair===P)old()})}
@@ -1112,10 +1112,10 @@ function crisisView(){track("counsel_blocked",{reason:"crisis"});
 function rand(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
 /* ---------- spreads ---------- */
 const SPREADS={
-  basic:{n:4,order:[2,1,3,4],name:"기본",hint:"지금 · 바탕 · 가까운 흐름 · 조언, 카드 4장으로 봐요."},
-  choice:{n:6,order:[1,2,3,4,5,6],name:"양자택일",hint:"내 상황 · 두 선택지 각각의 상황과 미래 · 전체 조언, 카드 6장으로 봐요. 두 선택지를 짧게 적어 주세요."},
-  months:{n:6,order:[1,2,3,4,5,6],name:"시기 6개월",hint:"이번 달부터 6개월을 한 달에 한 장씩 보고, 가장 좋은 때를 짚어 드려요."},
-  days:{n:7,order:[1,2,3,4,5,6,7],name:"가까운 시기 7일",hint:"오늘부터 7일을 하루에 한 장씩 보고, 가장 좋은 날을 짚어 드려요."}
+  basic:{n:4,order:[2,1,3,4],name:"기본",hint:"지금, 바탕, 가까운 흐름, 조언의 네 가지 흐름을 4장의 카드로 리딩해요."},
+  choice:{n:6,order:[1,2,3,4,5,6],name:"양자택일",hint:"현재 상황 · 두 선택지 각각의 과정과 미래 · 전체 조언을 담은 6장의 카드로 살펴봐요. 비교하고 싶은 두 선택지를 간단히 작성해 주세요."},
+  months:{n:6,order:[1,2,3,4,5,6],name:"시기 6개월",hint:"이번 달부터 6개월의 흐름을 한 달에 한 장씩 살펴보고, 가장 좋은 시기를 짚어 드려요."},
+  days:{n:7,order:[1,2,3,4,5,6,7],name:"가까운 시기 7일",hint:"오늘부터 7일의 흐름을 하루에 한 장씩 살펴보고, 가장 좋은 날을 짚어 드려요."}
 };
 /* card mood for timing/choice verdicts (upright only): 3 좋음 · 2 보통 · 1 주의 */
 const GRADE={22:3,1:3,2:2,3:3,4:3,5:2,6:3,7:3,8:3,9:2,10:3,11:2,12:1,13:1,14:2,15:1,16:1,17:3,18:1,19:3,20:3,21:3};
@@ -1138,7 +1138,7 @@ let spread="basic",spreadTouched=false,abTouched=false;
 function setSpread(k){spread=k;document.querySelectorAll("#spreadPick button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sp===k)));
   $("optAB").hidden=k!=="choice";$("spreadBox").hidden=k!=="choice";
   if(k==="choice"&&!abTouched){const [a,b]=extractAB($("deepQuestion").value);if(a&&b){$("optA").value=a;$("optB").value=b}}}
-document.querySelectorAll("#spreadPick button").forEach(b=>b.addEventListener("click",()=>{spreadTouched=true;$("spreadAuto").textContent="직접 고른 방식이에요.";setSpread(b.dataset.sp)}));
+document.querySelectorAll("#spreadPick button").forEach(b=>b.addEventListener("click",()=>{spreadTouched=true;$("spreadAuto").textContent="직접 선택하신 상담 방식이에요.";setSpread(b.dataset.sp)}));
 ["optA","optB"].forEach(id=>$(id).addEventListener("input",()=>{abTouched=true}));
 $("deepQuestion").addEventListener("input",()=>{const v=$("deepQuestion").value;if(!v.trim()){spreadTouched=false;abTouched=false;$("optA").value="";$("optB").value=""}
   if(!spreadTouched)setSpread(guessSpread(v));else if(spread==="choice"&&!abTouched)setSpread("choice")});
@@ -1236,13 +1236,13 @@ function fitText(){const t=$("stageText");t.scrollTop=0;const upd=()=>t.classLis
 function setSprite(key,mk=master){const img=$("stageSprite");img.style.opacity=0;setTimeout(()=>{img.src=A(MASTERS[mk].sp[key]);img.alt=MASTERS[mk].ko;img.dataset.m=mk;img.style.opacity=1},180)}
 $("payButton").addEventListener("click",async()=>{
   const q=$("deepQuestion").value.trim();
-  if(q.length<5){$("deepError").textContent="고민을 5자 이상 적어 주세요.";return}
+  if(q.length<5){$("deepError").textContent="고민을 5자 이상 작성해 주세요.";return}
   $("deepError").textContent="";
   if(CRISIS.test(q)){crisisView();return}
   if(HEALTH.test(q)){paid=false;renderPrice();healthView();return}
-  if(spread==="choice"&&(!$("optA").value.trim()||!$("optB").value.trim())){$("deepError").textContent="양자택일은 두 선택지를 짧게 적어 주세요.";$($("optA").value.trim()?"optB":"optA").focus();return}
+  if(spread==="choice"&&(!$("optA").value.trim()||!$("optB").value.trim())){$("deepError").textContent="양자택일은 두 선택지를 간결하게 작성해 주세요.";$($("optA").value.trim()?"optB":"optA").focus();return}
   $("safetyBox").hidden=true;
-  if(!paid&&freeToday()){useCoupon();paid=true;paidFree=true;renderPrice();toast("무료 쿠폰을 사용했어요");return}
+  if(!paid&&freeToday()){useCoupon();paid=true;paidFree=true;renderPrice();toast("무료 쿠폰을 사용했어요.");return}
   if(!paid){paid=true;paidFree=false;renderPrice();track("counsel_pay",{value:990,currency:"KRW",test_payment:true});toast(`테스트 결제 완료 · ${won(PRICE_BASE)}`);return}
   startReading(q);
 });
@@ -1269,8 +1269,8 @@ function framesFor(mk,switched){
   const r=reading,f=[];
   f.push({mk,sp:"think",step:switched?`${MASTERS[mk].ko}의 시선으로 · 같은 카드`:"",text:introText(mk,r),focus:0});
   SPREADS[r.spread||"basic"].order.forEach((pos,i)=>f.push({mk,sp:spriteFor(mk,r,i),step:posStep(r,pos),text:posText(mk,r,pos),focus:pos}));
-  const notes=[];if(PRO.test(reading.q))notes.push("돈·법률과 관련된 결정은 카드 해석만으로 정하지 말고 꼭 전문가와 상의해 주세요.");
-  notes.push("프로토타입 해석은 규칙 기반 문장이에요. 정식 서비스에서는 AI가 고민 내용을 반영해 해석해요.");
+  const notes=[];if(PRO.test(reading.q))notes.push("금전·법률 문제에 관한 중요한 결정은 타로 리딩만으로 판단하지 않으시길 바라며, 반드시 전문가의 자문을 받으시기 바랍니다.");
+  notes.push("현재 프로토타입 버전에서는 미리 설정된 규칙에 따라 기본 리딩이 제공됩니다. 정식 출시 후에는 AI가 내담자의 고민 맥락을 분석해 정교하게 리딩해 드립니다.");
   f.push({mk,sp:"hello",step:`${MASTERS[mk].ko}의 종합 해석`,text:sumText(mk,r),focus:0,notes,end:true});
   return f;
 }
@@ -1282,7 +1282,7 @@ function show(i){
   document.querySelectorAll(".slot").forEach(s=>s.classList.toggle("focus",+s.dataset.pos===fr.focus));
   $("board").classList.toggle("reading",!!fr.focus);$("extras").classList.toggle("reading",!!fr.extra);
   document.querySelectorAll(".extra").forEach(x=>x.classList.toggle("focus",+x.dataset.i===fr.extra));
-  if(fr.end&&fr.mk===reading.master&&!reading.saved){reading.saved=true;saveMine();track("counsel_complete",{master:reading.master,public:reading.pub});toast(reading.pub?"상담 게시판에 익명으로 올라갔어요":"내 상담에 저장했어요 · 비공개")}
+  if(fr.end&&fr.mk===reading.master&&!reading.saved){reading.saved=true;saveMine();track("counsel_complete",{master:reading.master,public:reading.pub});toast(reading.pub?"상담 게시판에 익명으로 공개되었어요.":"내 상담에 저장되었어요 · 비공개")}
   renderNav();
   if(i>0)$("board").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -1303,7 +1303,7 @@ function actionButtons(){
   const fu=el("button","btn btn-gold",`이어서 묻기 · ${won(PRICE_ADD)}`);fu.type="button";fu.addEventListener("click",openFollowUp);
   const others=Object.keys(MASTERS).filter(k=>k!==mk&&k!==reading.master&&!reading.switched.includes(k));
   const acts=others.map(k=>{const b=el("button","btn btn-ghost",`${MASTERS[k].ko}${k==="rion"?"으로":"로"} 다시 보기 · 무료`);b.type="button";b.addEventListener("click",()=>{reading.switched.push(k);track("counsel_addon",{type:"switch_master",value:0,currency:"KRW"});$("fuBox").hidden=true;const start=frames.length;frames.push(...framesFor(k,true));show(start)});return b});
-  const again=el("button","btn btn-quiet",`새 질문하기 · ${won(PRICE_BASE)}`);again.type="button";again.addEventListener("click",()=>{$("stage").hidden=true;$("fuBox").hidden=true;$("deepQuestion").value="";qc();$("deepQuestion").focus();window.scrollTo({top:0,behavior:"smooth"});toast("새로운 고민은 990원 상담으로 시작해요")});
+  const again=el("button","btn btn-quiet",`새 질문하기 · ${won(PRICE_BASE)}`);again.type="button";again.addEventListener("click",()=>{$("stage").hidden=true;$("fuBox").hidden=true;$("deepQuestion").value="";qc();$("deepQuestion").focus();window.scrollTo({top:0,behavior:"smooth"});toast("새로운 고민은 990원 상담으로 시작해 보세요.")});
   return [fu,...acts,again];
 }
 /* 이어서 묻기: the question is read to decide which drawn card gets a supplementary card; the user doesn't pick */
@@ -1320,14 +1320,14 @@ function openFollowUp(){
   const box=$("fuBox");box.hidden=false;
   const mk=reading.current;
   box.innerHTML=`<h3>${MASTERS[mk].ko}에게 이어서 묻기</h3>
-  <div class="field"><label for="fuQ">받은 결과에서 더 궁금한 점</label><textarea class="input" id="fuQ" maxlength="120" style="min-height:80px" placeholder="예: 조언 카드가 말하는 걸 실제로 어떻게 하면 될까요?"></textarea><span class="hint">질문을 보고 어울리는 카드 옆에 보충 카드 한 장을 놓아 답해 드려요.</span></div>
+  <div class="field"><label for="fuQ">받은 결과에서 더 궁금한 점</label><textarea class="input" id="fuQ" maxlength="120" style="min-height:80px" placeholder="예: 조언 카드의 내용을 일상에 어떻게 적용해 볼 수 있을까요?"></textarea><span class="hint">질문을 보고 어울리는 카드 옆에 보충 카드 한 장을 놓아 답해 드려요.</span></div>
   <p class="err" id="fuErr"></p>
   <button class="btn btn-gold" type="button" id="fuGo">${won(PRICE_ADD)} 테스트 결제 · 이어서 묻기</button>
   <p class="add-price">다른 고민이라면 새 질문(990원)으로 시작해 주세요.</p>`;
   $("fuGo").addEventListener("click",()=>{
-    const fq=$("fuQ").value.trim();if(fq.length<4){$("fuErr").textContent="궁금한 점을 4자 이상 적어 주세요.";return}
+    const fq=$("fuQ").value.trim();if(fq.length<4){$("fuErr").textContent="궁금한 점을 4자 이상 작성해 주세요.";return}
     if(CRISIS.test(fq)){crisisView();return}
-    if(HEALTH.test(fq)){$("fuErr").textContent="건강·질병에 관한 질문은 타로로 보지 않아요. 의료진과 상담해 주세요.";return}
+    if(HEALTH.test(fq)){$("fuErr").textContent="건강 및 질병에 관한 질문은 타로 리딩을 제공하지 않습니다. 반드시 전문 의료진과 상담해 주세요.";return}
     $("fuErr").textContent="";toast(`테스트 결제 완료 · ${won(PRICE_ADD)}`);track("counsel_addon",{type:"follow_up",value:PRICE_ADD,currency:"KRW"});box.hidden=true;drawExtra(fq,fuPick(fq));
   });
   $("fuQ").focus();box.scrollIntoView({behavior:"smooth",block:"center"});
@@ -1351,7 +1351,7 @@ async function drawExtra(fq,pos){
   show(frames.length-1);reading.extras[reading.extras.length-1].text=FOLLOW[mk](fq,o,x);saveMine();
 }
 /* ---------- reading board ---------- */
-function renderPub(){const on=$("pubCheck").checked;$("pubTitle").textContent=on?"상담 게시판에 공개":"나만 보기";$("pubSub").textContent=on?"상담이 끝나면 닉네임 없이 익명으로 게시판에 올라가요. 공개를 원하지 않으면 스위치를 꺼 주세요.":"게시판에 올라가지 않고 내 상담에만 남아요. 나중에 내 상담에서 공개로 바꿀 수 있어요."}
+function renderPub(){const on=$("pubCheck").checked;$("pubTitle").textContent=on?"상담 게시판에 공개":"나만 보기";$("pubSub").textContent=on?"상담이 완료되면 닉네임 없이 익명으로 게시판에 공개돼요. 공개를 원하지 않으시면 스위치를 꺼 주세요.":"게시판에 공개되지 않고 내 상담에만 저장돼요. 나중에 내 상담에서 공개 상태로 변경할 수 있어요."}
 $("pubCheck").addEventListener("change",renderPub);
 const BKEY="myotarot_board_v1";
 const SEED=[
@@ -1379,7 +1379,7 @@ function postEl(p){
   (p.extras||[]).forEach((x,i)=>{const d=el("div","post-line");d.append(el("b","",`이어서 묻기 ${i+1} · ${cardLabel(x.n)}`),el("p","",x.text||""));det.append(d)});
   art.append(meta,el("p","post-q",p.q),cards,el("p","post-sum",sumText(p.m,p)),det);
   if(p.mine){const b=el("button","btn btn-quiet post-toggle",p.pub?"비공개로 바꾸기":"게시판에 공개하기");b.type="button";
-    b.addEventListener("click",()=>{const list=store.get(BKEY,[]);const it=list.find(x=>x.id===p.id);if(it){it.pub=!it.pub;store.set(BKEY,list);toast(it.pub?"게시판에 익명으로 공개했어요":"비공개로 바꿨어요");renderBoard()}});art.append(b)}
+    b.addEventListener("click",()=>{const list=store.get(BKEY,[]);const it=list.find(x=>x.id===p.id);if(it){it.pub=!it.pub;store.set(BKEY,list);toast(it.pub?"게시판에 익명으로 공개되었어요.":"비공개 상태로 전환되었어요.");renderBoard()}});art.append(b)}
   return art;
 }
 function renderBoard(){
@@ -1390,7 +1390,7 @@ function renderBoard(){
   if(bFilter)list=list.filter(p=>p.m===bFilter);
   list.sort((a,b)=>b.t-a.t);
   const box=$("posts");
-  if(!list.length){box.replaceChildren(el("p","notice",bTab==="mine"?"아직 상담 기록이 없어요. 고민 상담을 마치면 여기에 남아요.":"아직 올라온 상담이 없어요."));return}
+  if(!list.length){box.replaceChildren(el("p","notice",bTab==="mine"?"아직 상담 내역이 없어요. 고민 상담을 완료하면 이곳에 차곡차곡 기록돼요.":"아직 공개된 상담이 없어요."));return}
   box.replaceChildren(...list.map(postEl));
 }
 document.querySelectorAll("#boardTabs button").forEach(b=>b.addEventListener("click",()=>{bTab=b.dataset.bt;renderBoard()}));
@@ -1405,12 +1405,12 @@ function mySoul(){return soulOf($("mateBirth").value)||soulOf($("birthDate").val
 function myName(){return $("mateName").value.trim()||$("visitorName").value.trim()}
 function ownerName(){return myName()}
 function rankedFriends(){const me=mySoul();return friends.map(f=>({...f,n:f.n||soulOf(f.birth)})).filter(f=>f.n).map(f=>({...f,score:me?pairScore(me,f.n):0})).sort((a,b)=>b.score-a.score)}
-function openPair(f){const me=mySoul();if(!me){$("mateErr").textContent="내 생년월일을 먼저 넣어 주세요.";$("mateBirth").focus();return}$("mateErr").textContent="";runPair({name:myName()||"나",number:me},{name:f.name,number:f.n})}
+function openPair(f){const me=mySoul();if(!me){$("mateErr").textContent="나의 생년월일을 먼저 입력해 주세요.";$("mateBirth").focus();return}$("mateErr").textContent="";runPair({name:myName()||"나",number:me},{name:f.name,number:f.n})}
 function renderNet(){
   const me=mySoul(),nm=myName(),all=rankedFriends(),list=all.slice(0,TOP);
   /* ranking */
-  $("rankNote").textContent=all.length>TOP?`전체 ${all.length}명 중 상위 ${TOP}명`:`상위 ${TOP}명까지 보여요`;
-  if(!list.length)$("vaultList").replaceChildren(el("li","empty","아직 도착한 친구가 없어요. 친구에게 생일을 물어보세요."));
+  $("rankNote").textContent=all.length>TOP?`전체 ${all.length}명 중 상위 ${TOP}명`:`상위 ${TOP}명까지 확인할 수 있어요.`;
+  if(!list.length)$("vaultList").replaceChildren(el("li","empty","아직 함께할 친구가 없어요. 친구에게 생일을 물어보고 추가해 보세요."));
   else $("vaultList").replaceChildren(...list.map((f,i)=>{const li=el("li","vitem");const mid=el("button","vmid");mid.type="button";mid.append(el("div","nm",f.name),el("div","sub",`${tarotData[f.n].name}${me?" · "+pairNickname(me,f.n):""}`));mid.addEventListener("click",()=>openPair(f));
     const del=el("button","del","×");del.type="button";del.setAttribute("aria-label",`${f.name} 지우기`);del.addEventListener("click",()=>{friends=friends.filter(x=>!(x.name===f.name&&(x.n||soulOf(x.birth))===f.n));store.set(NKEY,friends);renderNet()});
     li.append(el("span","rank",i+1),mid,el("span","pts",me?f.score:"–"),del);return li}));
@@ -1423,14 +1423,14 @@ function renderNet(){
   P2.forEach(p=>svg.push(`<g><title>${p.f.name} · ${tarotData[p.f.n].name}${me?" · "+p.f.score+"점":""}</title><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="11" fill="#1C1C24" stroke="#8C7A50"/><text x="${p.x.toFixed(1)}" y="${(p.y+4).toFixed(1)}" text-anchor="middle" font-size="10" fill="#CFC7B6">${p.f.name.slice(0,1)}</text></g>`));
   P1.forEach(p=>{const lx=cx+(92+34)*Math.cos(p.a),ly=cy+(92+34)*Math.sin(p.a);svg.push(`<g><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="19" fill="#1C1C24" stroke="#D9B464"/><text x="${p.x.toFixed(1)}" y="${(p.y+6).toFixed(1)}" text-anchor="middle" font-size="15" fill="#F2DFA8">${tarotData[p.f.n].art}</text><text x="${lx.toFixed(1)}" y="${(ly-2).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F6F1E4">${p.f.name}</text>${me?`<text x="${lx.toFixed(1)}" y="${(ly+11).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#B4AC9C">${p.f.score}점</text>`:""}</g>`)});
   svg.push(`<circle cx="${cx}" cy="${cy}" r="30" fill="url(#meg)"/><text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="21" fill="#1A140A">${me?tarotData[me].art:"?"}</text><text x="${cx}" y="${cy+46}" text-anchor="middle" font-size="12" font-weight="800" fill="#F6F1E4">${nm||"나"}${me?" · "+tarotData[me].name:""}</text>`);
-  if(!list.length)svg.push(`<text x="${cx}" y="340" text-anchor="middle" font-size="12" fill="#8A8475">생일을 보내 준 친구가 여기에 나타나요</text>`);
+  if(!list.length)svg.push(`<text x="${cx}" y="340" text-anchor="middle" font-size="12" fill="#8A8475">생일을 보내 준 친구가 이곳에 표시돼요.</text>`);
   $("netMap").innerHTML=svg.join("");
   /* share promo */
   const E=ev(),got=E.coupon?GOAL:Math.min(E.round.length,GOAL),real=got;
   $("promoDots").replaceChildren(...Array.from({length:GOAL},(_,i)=>el("span",i<got?"on":"",i<got?"✓":String(i+1))));
   $("promoDots").setAttribute("aria-label",`친구 ${got}명 / ${GOAL}명`);
   $("promo").classList.toggle("done",real>=GOAL);
-  $("netCount").textContent=E.coupon?(E.lastFree===today()?"무료 쿠폰이 있어요. 오늘은 이미 무료 상담을 받아서 내일부터 쓸 수 있어요":"고민 상담 무료 쿠폰을 받았어요!"):`친구 ${GOAL-got}명만 더 생일을 입력하면 무료 상담을 받아요`;
+  $("netCount").textContent=E.coupon?(E.lastFree===today()?"보유 중인 무료 쿠폰이 있어요. 오늘은 이미 무료 상담을 받으셔서 내일부터 사용할 수 있어요.":"고민 상담 무료 쿠폰을 받으셨어요!"):`친구 ${GOAL-got}명의 생일만 더 입력하면 무료 상담을 받을 수 있어요.`;
   $("promoShare").textContent=E.coupon?"무료 상담 받으러 가기":"친구에게 생일 물어보기";
 }
 function inviteText(){return askText()}
@@ -1442,7 +1442,7 @@ function evalEvent(rows){const e=ev();if(e.coupon)return;const since=Date.parse(
   for(const r of rows){if(Date.parse(r.created_at)<=since)continue;const k=r.device||("n:"+r.name);
     if(k===ASKID||e.counted.includes(k)||e.round.includes(k))continue;e.round.push(k);changed=true;
     if(e.round.length>=GOAL){e.coupon=true;e.counted.push(...e.round);track("event_coupon_earned");break}}
-  if(changed){store.set(EKEY,e);renderNet();renderPrice();if(e.coupon)toast("친구 5명이 모였어요! 고민 상담 무료 쿠폰을 받았어요")}}
+  if(changed){store.set(EKEY,e);renderNet();renderPrice();if(e.coupon)toast("친구 5명이 모였어요! 고민 상담 무료 쿠폰이 발급되었어요.")}}
 function freeToday(){const e=ev();return e.coupon&&e.lastFree!==today()}
 function useCoupon(){const e=ev();e.coupon=false;e.lastFree=today();e.round=[];e.since=new Date().toISOString();store.set(EKEY,e);track("event_coupon_used");renderNet()}
 renderPrice();
@@ -1470,7 +1470,7 @@ async function pullAnswers(silent){
       friends=friends.filter(f=>f.name!==r.name);friends.unshift({name:r.name,n:r.soul})});
     evalEvent(rows);
     if(fresh.length){track("mate_arrived",{count:fresh.length});store.set(NKEY,friends);store.set("myotarot_seen",[...seen].slice(-800));renderNet();
-      if(!silent)toast(fresh.length===1?`${fresh[0].name}님이 소울메이트 랭킹에 들어왔어요`:`${fresh.length}명이 소울메이트 랭킹에 들어왔어요`)}
+      if(!silent)toast(fresh.length===1?`${fresh[0].name}님이 소울메이트 랭킹에 등록되었어요.`:`${fresh.length}명이 소울메이트 랭킹에 등록되었어요.`)}
   }catch{}finally{pulling=false}}
 setInterval(()=>{if(!document.hidden&&curView()==="compat")pullAnswers(false)},15000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullAnswers(false)});
@@ -1485,52 +1485,52 @@ function askLink(){const n=mySoul();return siteBase()+"#m="+ASKID+(n?"."+n:"")}
 async function lookupAsk(id){try{const r=await sb(`asks?id=eq.${id}&select=name,soul&limit=1`);return r&&r[0]||null}catch{return null}}
 function replyLink(name,n){return siteBase()+"#r="+b64e({to:land.id,f:name,c:n})}
 function saveMe(){store.set("myotarot_me",{name:$("mateName").value.trim(),birth:$("mateBirth").value})}
-function askText(){return `생일 입력해 줘! 우리 둘 소울메이트 궁합 보려고.\n생년월일은 나한테 안 보이고, 소울카드만 와.\n${askLink()}`}
+function askText(){return `우리 둘의 소울메이트 궁합을 확인해 보자~!\n링크에 접속해 생일을 입력해 주세요. 입력된 생년월일은 비공개로 보호되며, 두 사람의 소울카드 결과만 공유됩니다.\n${askLink()}`}
 function meReady(){return !!($("mateName").value.trim()&&soulOf($("mateBirth").value))}
 function needMe(){
   if(meReady()){$("mateErr").textContent="";return false}
   const nm=$("mateName").value.trim(),b=$("mateBirth").value.trim();
-  $("mateErr").textContent=!nm&&!b?"내 닉네임과 생년월일을 먼저 입력해 주세요. 그래야 친구가 생일을 넣었을 때 둘의 궁합이 바로 나와요.":!nm?"내 닉네임을 입력해 주세요.":"내 생년월일 8자리를 확인해 주세요.";
+  $("mateErr").textContent=!nm&&!b?"나의 닉네임과 생년월일을 먼저 입력해 주세요. 나의 정보를 먼저 등록해 두어야 친구가 생일을 입력했을 때 바로 궁합이 표시돼요.":!nm?"나의 닉네임을 입력해 주세요.":"나의 생년월일 8자리를 확인해 주세요.";
   (nm?$("mateBirth"):$("mateName")).focus();return true}
 function renderAsk(){$("askMsg").textContent=askText();const ok=meReady();if(ok){saveMe();syncAsk()}["askShare","askPreview"].forEach(id=>$(id).setAttribute("aria-disabled",String(!ok)));if(ok)$("mateErr").textContent=""}
-$("askShare").addEventListener("click",async()=>{if(needMe())return;saveMe();syncAsk();track("mate_ask_share");const text=askText();if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==="AbortError")return}}copyText(text);toast("복사했어요. 친구에게 보내 주세요")});
+$("askShare").addEventListener("click",async()=>{if(needMe())return;saveMe();syncAsk();track("mate_ask_share");const text=askText();if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==="AbortError")return}}copyText(text);toast("링크를 복사했어요. 친구에게 공유해 보세요.")});
 /* friend landing */
 let land=null;
 function openLanding(o,preview){if(!preview)track("mate_landing_open");
   land={id:o.id||"",from:String(o.f||"친구").slice(0,8),s:(+o.s>=1&&+o.s<=22)?+o.s:0,preview};
   const L=$("askLand");L.hidden=false;$("askLandResult").hidden=true;$("askLandForm").hidden=false;$("askErr").textContent="";$("askName").value="";$("askBirth").value="";
-  $("askLandH").textContent=`${land.from}님이 생일을 물어봤어요`;
-  $("askLandLead").textContent=`생일을 입력하면 내 소울카드와 ${land.from}님과의 소울메이트 궁합을 바로 볼 수 있어요.`;
+  $("askLandH").textContent=`${land.from}님이 소울메이트 궁합 초대장을 보냈어요.`;
+  $("askLandLead").textContent=`생일을 입력하면 나의 소울카드와 ${land.from}님과의 소울메이트 궁합을 바로 확인할 수 있어요.`;
   $("askClose").hidden=!preview;showView("compat");setTimeout(()=>{L.scrollIntoView({behavior:"smooth",block:"start"});$("askName").focus({preventScroll:true})},350);
 }
 $("askBirth").addEventListener("input",()=>{const b=$("askBirth"),s=digits(b.value);b.value=s.length>6?`${s.slice(0,4)}.${s.slice(4,6)}.${s.slice(6)}`:s.length>4?`${s.slice(0,4)}.${s.slice(4)}`:s});
 $("askSubmit").addEventListener("click",async()=>{
   const name=$("askName").value.trim(),n=soulOf($("askBirth").value);
-  if(!name){$("askErr").textContent="이름을 적어 주세요.";$("askName").focus();return}
+  if(!name){$("askErr").textContent="닉네임을 입력해 주세요.";$("askName").focus();return}
   if(!n){$("askErr").textContent="생년월일 8자리를 확인해 주세요.";$("askBirth").focus();return}
   $("askErr").textContent="";
   let sent=false;
   if(!land.preview&&land.id){$("askSubmit").disabled=true;$("askSubmit").textContent="보내는 중…";
     try{await sb("answers",{method:"POST",body:{ask_id:land.id,name:name.slice(0,12),soul:n,device:ASKID},prefer:"return=minimal"});sent=true}catch{}
-    $("askSubmit").disabled=false;$("askSubmit").textContent="생일 보내고 결과 보기"}
+    $("askSubmit").disabled=false;$("askSubmit").textContent="생일 입력하고 궁합 결과 보기"}
   /* preview: the answer lands in this same browser. real link: the friend keeps the asker as their own mate and sends a reply link back */
   if(land.preview){friends=friends.filter(f=>f.name!==name);friends.unshift({name,n});store.set(NKEY,friends)}
   else if(land.s){friends=friends.filter(f=>f.name!==land.from);friends.unshift({name:land.from,n:land.s});store.set(NKEY,friends);if(!$("mateName").value)$("mateName").value=name;if(!$("mateBirth").value)$("mateBirth").value=$("askBirth").value;saveMe()}
   const c=tarotData[n],box=$("askLandResult");box.replaceChildren();
   const head=el("div","askres");const cd=el("div");drawCard(cd,n);const tx=el("div");tx.append(el("span","eyebrow",`${roman[n]} · 나의 소울카드`),el("b","",c.name),el("p","",c.one));head.append(cd,tx);box.append(head);
   if(land.s){const d=el("div","askpair");const top=el("div","vault-head");top.append(el("b","",`${name} × ${land.from} · ${pairNickname(n,land.s)}`),el("span","pts",String(pairScore(n,land.s))));const t=el("span","",mateRow(n,land.s)?.[0]||pairPlusText(n,land.s,name,land.from));d.append(top,t);box.append(d);if(!MATE)loadMate().then(()=>{const r=mateRow(n,land.s);if(r)t.textContent=r[0]}).catch(()=>{})}
-  else box.append(el("p","hint",`${land.from}님이 소울카드를 확인하면 둘의 궁합이 열려요.`));
-  if(!land.preview)track("mate_answer",{sent,soul_card:n});if(land.preview||sent){box.append(el("p","sentnote",`✓ ${land.from}님의 소울메이트 랭킹에 ${name}님이 들어갔어요. 전달된 건 이름과 소울카드(${c.name})뿐이에요.`))}
+  else box.append(el("p","hint",`${land.from}님이 소울카드를 확인하면 두 사람의 궁합을 볼 수 있어요.`));
+  if(!land.preview)track("mate_answer",{sent,soul_card:n});if(land.preview||sent){box.append(el("p","sentnote",`✓ ${land.from}님의 소울메이트 랭킹에 ${name}님이 합류했어요. 친구에게는 닉네임과 소울카드(${c.name})만 공유돼요.`))}
   else{
-  const back=el("button","btn btn-gold",`${land.from}님에게 결과 돌려보내기`);back.type="button";
-  back.addEventListener("click",async()=>{const text=`${land.from}! 나 생일 입력했어. 우리 소울메이트 궁합 확인해 봐!\n${replyLink(name,n)}`;
-    if(land.preview){toast(`${land.from}님 랭킹에 ${name}님이 들어왔어요`);return}
-    if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==="AbortError")return}}copyText(text);toast(`복사했어요. ${land.from}님에게 보내 주세요`)});
-  box.append(el("p","err",`자동 전달이 안 됐어요. 아래 버튼으로 ${land.from}님에게 결과를 직접 보내 주세요.`),back,el("p","hint",`링크에는 이름과 소울카드(${c.name})만 담기고, 생년월일은 담기지 않아요.`));
+  const back=el("button","btn btn-gold",`${land.from}님에게 궁합 결과 보내기`);back.type="button";
+  back.addEventListener("click",async()=>{const text=`${land.from}! 나 생일 입력했어. 우리 소울메이트 궁합 확인해 봐~!\n아래 링크에 접속하면 나의 소울카드와 두 사람의 궁합 결과를 바로 확인할 수 있습니다.\n${replyLink(name,n)}`;
+    if(land.preview){toast(`${land.from}님의 소울메이트 랭킹에 ${name}님이 등록되었어요.`);return}
+    if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==="AbortError")return}}copyText(text);toast(`링크를 복사했어요. ${land.from}님에게 공유해 보세요.`)});
+  box.append(el("p","err",`자동 전달이 완료되지 않았어요. 아래 버튼을 눌러 ${land.from}님에게 결과를 직접 보내 주세요.`),back,el("p","hint",`전달되는 링크에는 닉네임과 소울카드(${c.name})만 포함되고, 생년월일은 저장되지 않아요.`));
   }
-  const row=el("div","btn-row");const mine=el("button","btn btn-gold","나도 친구 생일 물어보기");mine.type="button";
+  const row=el("div","btn-row");const mine=el("button","btn btn-gold","나도 친구에게 소울메이트 궁합 초대하기");mine.type="button";
   mine.addEventListener("click",()=>{$("askLand").hidden=true;if(!$("mateName").value)$("mateName").value=name;if(!$("mateBirth").value)$("mateBirth").value=$("askBirth").value;renderAsk();renderNet();$("mateMe").scrollIntoView({behavior:"smooth",block:"start"})});
-  const soul=el("button","btn btn-ghost","내 소울카드 자세히 보기");soul.type="button";soul.addEventListener("click",()=>{$("askLand").hidden=true;$("visitorName").value=name;$("birthDate").value=$("askBirth").value;showView("soul");calcSoul()});
+  const soul=el("button","btn btn-ghost","나의 소울카드 자세히 보기");soul.type="button";soul.addEventListener("click",()=>{$("askLand").hidden=true;$("visitorName").value=name;$("birthDate").value=$("askBirth").value;showView("soul");calcSoul()});
   row.append(mine,soul);box.append(row);
   $("askLandForm").hidden=true;box.hidden=false;renderNet();
 });
@@ -1539,8 +1539,8 @@ $("askPreview").addEventListener("click",()=>{if(needMe())return;openLanding({id
 function takeReply(o){
   const name=String(o.f||"").slice(0,8),n=+o.c;if(!name||!(n>=1&&n<=22))return;
   friends=friends.filter(f=>f.name!==name);friends.unshift({name,n});store.set(NKEY,friends);
-  showView("compat");renderNet();toast(`${name}님이 소울메이트 랭킹에 들어왔어요`);
-  if(meReady())setTimeout(()=>openPair({name,n}),400);else{$("mateErr").textContent=`${name}님과의 궁합을 보려면 내 닉네임과 생년월일을 입력해 주세요.`}
+  showView("compat");renderNet();toast(`${name}님이 소울메이트 랭킹에 등록되었어요.`);
+  if(meReady())setTimeout(()=>openPair({name,n}),400);else{$("mateErr").textContent=`${name}님과의 궁합을 확인하려면 나의 닉네임과 생년월일을 입력해 주세요.`}
 }
 function readHash(){
   const h=location.hash.slice(1),m=h.match(/^([mr])=(.+)$/);if(!m)return false;
